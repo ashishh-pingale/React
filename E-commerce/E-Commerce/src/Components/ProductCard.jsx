@@ -1,5 +1,5 @@
 
-const ProductCard = ({ product }) => {
+const ProductCard = ({ product , setCartItems }) => {
   return (
     <div className="w-full bg-white border border-gray-100 rounded-lg overflow-hidden hover:shadow-md transition duration-300">
 
@@ -41,7 +41,7 @@ const ProductCard = ({ product }) => {
         </div>
 
         {/* Add to Cart */}
-        <button className="w-full bg-blue-600 text-white text-sm py-2 rounded-md hover:bg-blue-700 transition">
+        <button onClick={() => setCartItems((prev) => [...prev , product])} className="w-full bg-blue-600 text-white text-sm py-2 rounded-md hover:bg-blue-700 transition">
           Add to Cart
         </button>
 

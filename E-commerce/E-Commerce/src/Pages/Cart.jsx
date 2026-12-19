@@ -1,8 +1,16 @@
 import React from 'react'
+import CartCard from '../Components/CartCard'
 
-const Cart = () => {
+const Cart = ({cartItems}) => {
   return (
-    <div className='h-screen'>Cart</div>
+    <div className=''>
+      {
+        cartItems.map((elem) => {
+          return <CartCard key={elem.id} product={elem}/>
+        })
+      }
+      
+    </div>
   )
 }
 

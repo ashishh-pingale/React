@@ -8,6 +8,9 @@ import Cart from './Pages/Cart'
 const App = () => {
   const [productsData, setProductsData] = useState([])
   const [isCartOpen, setIsCartOpen] = useState(false)
+  const [cartItems, setCartItems] = useState([])
+  console.log(cartItems)
+  
 
 
 
@@ -35,15 +38,14 @@ const App = () => {
 
       {
         isCartOpen ?
-          <div className='grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-7 gap-2'>
-            <h1>Im a cart</h1>
-            <Cart />
+          <div className=''>
+            <Cart cartItems={cartItems} />
           </div>
           :
           <div className='grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-7 gap-2'>
             {
               productsData.map((elem) => {
-                return <ProductCard key={elem.id} product={elem} />
+                return <ProductCard setCartItems={setCartItems} key={elem.id} product={elem} />
               })
             }
           </div>

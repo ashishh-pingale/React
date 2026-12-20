@@ -1,5 +1,14 @@
+import { use, useContext } from "react";
+import { MyStore } from "../context/MyContext";
 
-const ProductCard = ({ product , setCartItems }) => {
+const ProductCard = ({ product, isInCart}) => {
+
+  let { setCartItems , increment , decrement} = useContext(MyStore)
+  const addToCart = () => {
+    setCartItems((prev) => [...prev, {...product , quantity : 1}])
+    alert("product added into cart")
+  }
+
   return (
     <div className="w-full bg-white border border-gray-100 rounded-lg overflow-hidden hover:shadow-md transition duration-300">
 
@@ -41,9 +50,22 @@ const ProductCard = ({ product , setCartItems }) => {
         </div>
 
         {/* Add to Cart */}
-        <button onClick={() => setCartItems((prev) => [...prev , product])} className="w-full bg-blue-600 text-white text-sm py-2 rounded-md hover:bg-blue-700 transition">
-          Add to Cart
-        </button>
+
+        {
+          isInCart ? (<div className="flex items-center border border-gray-200 rounded-xl overflow-hidden w-fit">
+            <button onClick={() => decrement(product.id)} className="px-3 py-2 text-gray-600 hover:bg-blue-50 hover:text-blue-600 transition">−</button>
+            <span className="px-3 py-2 text-sm font-semibold border-x border-gray-200 min-w-10 text-center">{isInCart.quantity}</span>
+            <button 
+            onClick={()=> increment(product.id)} 
+            className="px-3 py-2 text-gray-600 hover:bg-blue-50 hover:text-blue-600 transition">+</button>
+          </div>)
+            :
+            (<button onClick={addToCart} className="w-full bg-blue-600 text-white text-sm py-2 rounded-md hover:bg-blue-700 transition">
+              Add to Cart
+            </button>)
+
+        }
+
 
       </div>
     </div>

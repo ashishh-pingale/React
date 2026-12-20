@@ -1,9 +1,11 @@
-import React from 'react'
+import React, { useContext } from 'react'
 import CartCard from '../Components/CartCard'
+import { MyStore } from '../context/MyContext'
 
-const Cart = ({cartItems}) => {
+const Cart = () => {
+  let {cartItems} = useContext(MyStore)
   return (
-    <div className=''>
+    <div className='gap-4'>
       {
         cartItems.map((elem) => {
           return <CartCard key={elem.id} product={elem}/>

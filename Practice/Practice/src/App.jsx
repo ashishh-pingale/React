@@ -1,11 +1,17 @@
-import React, { useState } from 'react'
-import RHF from './Components/RHF';
+import React from 'react'
+import Navbar from './Components/Navbar'
+import ReactRoutes from './Components/ReactRoutes'
+
 
 const App = () => {
-  return <RHF />
+  return (
+    <div>
+      <Navbar />
+      <ReactRoutes />
 
-
-
+    </div>
+    
+  )
 }
 
-export default App;
+export default App

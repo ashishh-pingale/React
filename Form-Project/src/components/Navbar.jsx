@@ -39,6 +39,9 @@ const Navbar = () => {
           <NavLink to="/contact" className={linkStyle}>
             Contact
           </NavLink>
+          <NavLink to="/users" className={linkStyle}>
+            Users
+          </NavLink>
         </div>
 
         {/* Actions */}

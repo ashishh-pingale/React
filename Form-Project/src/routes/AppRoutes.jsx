@@ -1,3 +1,4 @@
+import { ToastContainer, toast } from 'react-toastify';
 import { createBrowserRouter } from "react-router";
 import { RouterProvider } from "react-router/dom";
 
@@ -8,6 +9,7 @@ import About from "../Pages/About";
 import Contact from "../Pages/Contact";
 import LoginForm from "../components/LoginForm";
 import RegisterForm from "../components/RegisterForm";
+import ShowUsers from "../Pages/ShowUsers";
 
 const AppRoutes = () => {
 
@@ -36,12 +38,19 @@ const AppRoutes = () => {
                 path : '/home',
                 element: <Home />
             },
+            {
+                path : '/users',
+                element: <ShowUsers />
+            },
 
            ]
         }
     ])
 
-    return <RouterProvider router={router} />
+    return <>
+    <RouterProvider router={router} />
+    <ToastContainer />
+    </>
 
 }
 

@@ -1,7 +1,11 @@
 
 import React from 'react'
+import { useNavigate } from 'react-router'
 
 const Home = () => {
+
+    let navigate = useNavigate() 
+
   return (
     <div className="min-h-screen bg-slate-50 flex items-center justify-center px-6">
 
@@ -21,7 +25,7 @@ const Home = () => {
         </p>
 
         <div className="flex justify-center gap-4 mt-8">
-          <button className="px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition">
+          <button onClick={() => navigate('/')} className="px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition">
             Get Started
           </button>
 

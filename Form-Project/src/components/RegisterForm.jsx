@@ -1,11 +1,10 @@
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
+import { UserContext } from '../Context/UserContext'
 import { useForm } from "react-hook-form"
 import { NavLink } from 'react-router'
 const RegisterForm = () => {
 
-  const [users, setUsers] = useState(() => {
-    return JSON.parse(localStorage.getItem('users')) || []
-  })
+  const {users , setUsers} = useContext(UserContext)
 
   const { handleSubmit, reset, register, formState: { errors } } = useForm({
     mode: 'onChange'
@@ -141,7 +140,7 @@ const RegisterForm = () => {
         {/* Footer */}
         <p className="text-center text-sm text-slate-400 mt-8">
           Already have an account?
-                  <NavLink to={'/login'} className="text-indigo-400 font-medium ml-1 hover:text-indigo-300" >Sign In</NavLink>
+          <NavLink to={'/login'} className="text-indigo-400 font-medium ml-1 hover:text-indigo-300" >Sign In</NavLink>
         </p>
 
       </div>

@@ -1,8 +1,12 @@
 import { useState } from "react";
 import { set, useForm } from "react-hook-form";
-import { NavLink } from 'react-router'
+import { NavLink, useNavigate } from 'react-router'
+import { toast } from "react-toastify";
+
 
 const LoginForm = () => {
+
+    const navigate = useNavigate()
 
     let { register, reset, handleSubmit, formState: { errors } } = useForm()
     const users = JSON.parse(localStorage.getItem('Users')) || [];
@@ -13,14 +17,15 @@ const LoginForm = () => {
     if (user) {
         console.log('User Found')
         if (user.password === data.password) {
-            console.log('user Loged In')
+            navigate('/home')
+            toast.success('User Logged in Successfully')
         }
         else{
-            console.log('Access Denied')
+            toast.error('Access Denied')
         }
     }
     else{
-        console.log('User Not Found')
+        toast.error('Use Not Found')
     }
 
     }
@@ -90,6 +95,7 @@ const LoginForm = () => {
                     <div className="flex items-center justify-between">
                         <label className="flex items-center gap-2 text-sm text-slate-400">
                             <input
+                                
                                 type="checkbox"
                                 className="w-4 h-4 accent-indigo-500"
                             />

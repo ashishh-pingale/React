@@ -6,10 +6,21 @@ import AppRoutes from './routes/AppRoutes.jsx'
 import { Provider } from 'react-redux'
 import { Store } from './app/Store.jsx'
 import { ToastContainer, toast } from 'react-toastify';
+import {
+    useQuery,
+    useMutation,
+    useQueryClient,
+    QueryClient,
+    QueryClientProvider,
+} from '@tanstack/react-query'
+
+const queryClient = new QueryClient()
 
 createRoot(document.getElementById('root')).render(
-    <Provider store={Store}>
-    <AppRoutes />
-    <ToastContainer />
-    </Provider>
+    <QueryClientProvider client={queryClient}>
+        <Provider store={Store}>
+            <AppRoutes />
+            <ToastContainer />
+        </Provider>
+    </QueryClientProvider>
 )

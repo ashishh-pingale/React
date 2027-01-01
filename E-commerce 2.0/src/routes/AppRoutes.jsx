@@ -10,6 +10,9 @@ import { useDispatch } from 'react-redux'
 import { addUser } from '../features/AuthSlice'
 import PublicProtected from './Protected/PublicProtected'
 import MainProtected from './Protected/MainProtected'
+import ShopPage from '../pages/ShopPage'
+import About from '../pages/AboutPage'
+import AboutPage from '../pages/AboutPage'
 
 const AppRoutes = () => {
 
@@ -65,6 +68,14 @@ const AppRoutes = () => {
                             path: "",
                             element: <HomePage />
 
+                        },
+                        {
+                            path: 'shop',
+                            element : <ShopPage />
+                        },
+                        {
+                            path : "about",
+                            element : <AboutPage />
                         }
                     ]
                 }

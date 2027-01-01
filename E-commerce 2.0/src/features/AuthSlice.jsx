@@ -9,12 +9,12 @@ const AuthSlice = createSlice({
     reducers: {
         addUser: (state, action) => {
             state.user = action.payload
-            isAuthenticated = true
+            state.isAuthenticated = true
         },
 
         removeUser : (state) =>{
             state.user = null
-            isAuthenticated = false
+            state.isAuthenticated = false
         }
 
     }
